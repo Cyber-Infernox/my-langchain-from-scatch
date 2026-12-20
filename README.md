@@ -1,4 +1,4 @@
-# my-langchain-from-scratch
+# My Langchain from Scratch
 
 A hands-on project for learning LangChain by building simple chatbot applications using OpenAI and Ollama.
 
