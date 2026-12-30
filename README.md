@@ -10,9 +10,11 @@ The repository demonstrates chat prompt templates, OpenAI and local Ollama model
 - LangChain
 - LangChain OpenAI
 - LangChain Ollama
+- RAG with text loaders, document splitting, embeddings, and vector stores
 - FastAPI
 - LangServe
 - Streamlit
+- Jupyter Notebook
 - Python dotenv
 - Requests
 - uv package and environment manager
@@ -27,6 +29,9 @@ my-langchain-from-scatch/
 |-- chatbot/
 |   |-- app.py
 |   `-- locallama.py
+|-- rag/
+|   |-- simplerag.ipynb
+|   `-- speech.txt
 |-- src/
 |   `-- my_langchain_from_scatch/
 |       `-- __init__.py
@@ -42,6 +47,8 @@ my-langchain-from-scatch/
 - `chatbot/locallama.py`: Streamlit chatbot using the local Llama 3.1 model.
 - `api/app.py`: FastAPI and LangServe routes for OpenAI, Llama 3.1, and Gemma 3.
 - `api/client.py`: Streamlit client that calls the local LangServe API.
+- `rag/simplerag.ipynb`: Simple RAG example covering text loading, web and PDF loading, text splitting, embeddings, and Chroma/FAISS similarity search.
+- `rag/speech.txt`: Sample text document used by the RAG notebook.
 - `src/my_langchain_from_scatch/__init__.py`: Package entry point and `my-langchain-from-scatch` command.
 
 ## Prerequisites
@@ -175,6 +182,27 @@ The client sends requests to:
 ```text
 http://localhost:8000/essay/invoke
 http://localhost:8000/poem/invoke
+```
+
+## Run the Simple RAG Notebook
+
+Open `rag/simplerag.ipynb` in VS Code or Jupyter and run it from the `rag` directory.
+
+The notebook demonstrates:
+
+- Loading local text with `TextLoader`
+- Loading web content with `WebBaseLoader`
+- Loading PDFs with `PyPDFLoader`
+- Splitting documents with `RecursiveCharacterTextSplitter`
+- Creating embeddings with `OpenAIEmbeddings`
+- Searching documents with Chroma and FAISS vector stores
+
+The notebook uses `OPENAI_API_KEY` from the repository `.env` file for embeddings. Install any notebook-specific packages not already available in the project environment before running the corresponding cells.
+
+If you run the notebook outside VS Code, start Jupyter from the repository root:
+
+```powershell
+uv run jupyter notebook rag/simplerag.ipynb
 ```
 
 ## Run the Package Command
