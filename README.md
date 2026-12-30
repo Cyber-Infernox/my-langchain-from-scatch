@@ -31,6 +31,7 @@ my-langchain-from-scatch/
 |   `-- locallama.py
 |-- rag/
 |   |-- simplerag.ipynb
+|   |-- retriever.ipynb
 |   `-- speech.txt
 |-- src/
 |   `-- my_langchain_from_scatch/
@@ -48,6 +49,7 @@ my-langchain-from-scatch/
 - `api/app.py`: FastAPI and LangServe routes for OpenAI, Llama 3.1, and Gemma 3.
 - `api/client.py`: Streamlit client that calls the local LangServe API.
 - `rag/simplerag.ipynb`: Simple RAG example covering text loading, web and PDF loading, text splitting, embeddings, and Chroma/FAISS similarity search.
+- `rag/retriever.ipynb`: RAG retriever and chain example that loads a PDF, builds a FAISS vector store, retrieves relevant documents, and sends context to an Ollama model.
 - `rag/speech.txt`: Sample text document used by the RAG notebook.
 - `src/my_langchain_from_scatch/__init__.py`: Package entry point and `my-langchain-from-scatch` command.
 
@@ -203,6 +205,34 @@ If you run the notebook outside VS Code, start Jupyter from the repository root:
 
 ```powershell
 uv run jupyter notebook rag/simplerag.ipynb
+```
+
+## Run the Retriever and Chain Notebook
+
+Place the PDF named `attention.pdf` in the `rag` directory, then open `rag/retriever.ipynb` in VS Code or Jupyter.
+
+The notebook demonstrates:
+
+- Loading PDF content with `PyPDFLoader`
+- Splitting documents with `RecursiveCharacterTextSplitter`
+- Creating embeddings with `OpenAIEmbeddings`
+- Building a FAISS vector store
+- Converting the vector store into a retriever
+- Creating a document chain with a chat prompt
+- Combining retrieval and generation through `create_retrieval_chain`
+- Generating answers with the local Ollama `llama2` model
+
+Pull the Ollama model and start Ollama before running the retrieval cells:
+
+```powershell
+ollama pull llama2
+ollama list
+```
+
+If you run the notebook outside VS Code, start Jupyter from the repository root:
+
+```powershell
+uv run jupyter notebook rag/retriever.ipynb
 ```
 
 ## Run the Package Command
